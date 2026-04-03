@@ -1,0 +1,29 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #111;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  padding: 2rem;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
