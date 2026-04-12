@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import Gauge from './Gauge';
+import { NUCLEAR_METRICS, SOLAR_METRICS, WIND_METRICS } from '../Data/Constants';
 
 export default function EnergySimulator() {
     const [climate, setClimate] = useState('sunny');
@@ -12,10 +13,27 @@ export default function EnergySimulator() {
     };
 
     const stats = useMemo(() => {
-        let s = climate === 'sunny' ? 88 : climate === 'cloudy' ? 35 : 10;
-        if (temp > 25) s -= (temp - 25) * 0.4;
-        let w = (wind >= 11 && wind <= 16) ? 82 : (wind < 4 || wind > 24) ? 0 : 45;
-        return { solar: Math.max(0, s), wind: w, nuclear: 94.2 };
+        // --- SOLAR CALCULATION ---
+        let s = SOLAR_METRICS.WEATHER_EFFICIENCY[climate];
+        if (temp > SOLAR_METRICS.TEMP_THRESHOLD_C) {
+            s -= (temp - SOLAR_METRICS.TEMP_THRESHOLD_C) * SOLAR_METRICS.TEMP_DEGRADATION_FACTOR;
+        }
+
+        // --- WIND CALCULATION ---
+        let w;
+        if (wind >= WIND_METRICS.OPTIMAL_RANGE_MIN && wind <= WIND_METRICS.OPTIMAL_RANGE_MAX) {
+            w = WIND_METRICS.EFFICIENCY.OPTIMAL;
+        } else if (wind < WIND_METRICS.CUT_IN_SPEED || wind > WIND_METRICS.CUT_OUT_SPEED) {
+            w = WIND_METRICS.EFFICIENCY.OFF;
+        } else {
+            w = WIND_METRICS.EFFICIENCY.SUB_OPTIMAL;
+        }
+
+        return { 
+            solar: Math.max(0, s), 
+            wind: w, 
+            nuclear: NUCLEAR_METRICS.CAPACITY_FACTOR 
+        };
     }, [climate, temp, wind]);
 
     return (
@@ -30,7 +48,7 @@ export default function EnergySimulator() {
                     Adjust the climate inputs to see the core vulnerability of <span className="hl-solar">Solar</span> and <span className="hl-wind">Wind</span>: their generation is tied entirely to the weather. 
                 </p>
                 <p className="scrolly-text">
-                    <span className="hl-nuclear">Nuclear</span>, however, operates independently of the climate. Running steadily at <strong>94% capacity</strong>, it provides the consistent, clean baseline power a modern grid actually requires.
+                    <span className="hl-nuclear">Nuclear</span>, however, operates independently of the climate. Running steadily <strong>94% of the year</strong>, it provides the consistent, clean baseline power a modern grid actually requires.
                 </p>
             </div>
 
