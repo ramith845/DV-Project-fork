@@ -40,7 +40,7 @@ export default function EnergySimulator() {
         <section className="story-beat">
             <div className="beat-text">
                 <span className="kicker">01 // The Baseline</span>
-                <h1>Dependence on Nature</h1>
+                <h1>Dependence on Weather</h1>
                 <p className="scrolly-text lead">
                     Nature is unpredictable, but our energy supply cannot afford to be.
                 </p>

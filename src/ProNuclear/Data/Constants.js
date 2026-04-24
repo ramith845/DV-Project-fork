@@ -32,3 +32,12 @@ export const WIND_METRICS = {
         OFF: 0           
     }
 };
+
+// src: https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh
+export const SAFETY_METRICS = [
+    { id: "coal", label: "Coal", risk: 24.6, color: "#C0392B" },       // Deep Red
+    { id: "oil", label: "Oil", risk: 18.4, color: "#D35400" },         // Burnt Orange
+    { id: "gas", label: "Gas", risk: 2.8, color: "#F39C12" },          // Golden Yellow
+    { id: "hydro", label: "Hydro", risk: 1.3, color: "#7CB342" },      // Light Green
+    { id: "safe", label: "Wind, Nuclear & Solar", risk: 0.04, color: "#2E7D32" } // Dark Green
+];

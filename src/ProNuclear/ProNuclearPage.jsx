@@ -1,5 +1,6 @@
 import React from 'react';
 import EnergySimulator from './Components/EnergySimulator';
+import SafetyStory from './Components/SafetyStory';
 import './ProNuclear.css';
 
 export default function ProNuclearPage({ goHome }) {
@@ -16,7 +17,8 @@ export default function ProNuclearPage({ goHome }) {
                 
                 {/* VIZ 1: Energy Baseline */}
                 <EnergySimulator />
-
+                {/* VIZ 2: The Safety Funnel */}
+                <SafetyStory />
                 {/** More viz components can be added here */}
 
             </main>
