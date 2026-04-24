@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuclear Reliability — The Grid That Never Sleeps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <script src="https://unpkg.com/topojson@3"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ProNuclear.css" />
+</head>
+<body>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__grid-bg"></div>
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span class="blink-dot"></span>
+        <span>Grid Reliability · Argument 01</span>
+      </div>
+      <h1 class="hero__title">The Grid<br/><em>That Never</em><br/>Sleeps</h1>
+      <p class="hero__sub">
+        Capacity factor is the percentage of time a power plant runs
+        at full output. It separates a promise from a guarantee.
+      </p>
+      <div class="hero__scroll-cue">
+        <div class="hero__scroll-line"></div>
+        <span>scroll</span>
+      </div>
+    </div>
+
+    <div class="hero__readout">
+      <div class="readout-header">
+        <span class="blink-dot"></span> LIVE STATUS · EIA 2024
+      </div>
+      <div class="readout-grid">
+        <div class="readout-item">
+          <div class="readout-bar-track">
+            <div class="readout-bar" data-pct="90.8" style="--clr:#FFB800"></div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-name">NUCLEAR</span>
+            <span><span class="readout-val" data-target="90.8">0.0</span><span class="readout-unit">%</span></span>
+          </div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-bar-track">
+            <div class="readout-bar" data-pct="57.9" style="--clr:#A78BFA"></div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-name">NAT GAS CC</span>
+            <span><span class="readout-val" data-target="57.9">0.0</span><span class="readout-unit">%</span></span>
+          </div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-bar-track">
+            <div class="readout-bar" data-pct="42.6" style="--clr:#8899AA"></div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-name">COAL</span>
+            <span><span class="readout-val" data-target="42.6">0.0</span><span class="readout-unit">%</span></span>
+          </div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-bar-track">
+            <div class="readout-bar" data-pct="34.3" style="--clr:#4ECDC4"></div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-name">WIND</span>
+            <span><span class="readout-val" data-target="34.3">0.0</span><span class="readout-unit">%</span></span>
+          </div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-bar-track">
+            <div class="readout-bar" data-pct="23.2" style="--clr:#FF6B6B"></div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-name">SOLAR PV</span>
+            <span><span class="readout-val" data-target="23.2">0.0</span><span class="readout-unit">%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SCROLLYTELLING ─────────────────────────────────────────────── -->
+  <main class="scrolly">
+
+    <div class="viz-sticky" id="viz-sticky">
+      <div class="viz-panel">
+        <div class="viz-panel__head">
+          <div class="viz-panel__tag" id="viz-tag">01 / 03</div>
+          <h2 class="viz-panel__title" id="viz-title">Capacity at a Glance</h2>
+          <p class="viz-panel__src" id="viz-src">EIA Electric Power Monthly · 2024</p>
+        </div>
+        <div class="viz-panel__body" id="viz-body"></div>
+        <div class="viz-panel__legend" id="viz-legend"></div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <div class="step" data-step="1">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3 class="step-title">The Capacity Gap</h3>
+          <p class="step-text">
+            Each gauge shows how much of the year a source runs at
+            full power. Nuclear's arc nearly closes the circle at
+            <strong>90.8%</strong>. Solar barely opens one at
+            <strong>23.2%</strong> — a physical limit imposed by
+            night and clouds, not engineering.
+          </p>
+          <p class="step-text">
+            Hover any gauge to see exactly how many hours of
+            guaranteed output each source delivers annually.
+          </p>
+          <div class="step-cite">Source: U.S. EIA, Electric Power Monthly 2024</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Turbulence vs Bedrock</h3>
+          <p class="step-text">
+            Each stream shows annual capacity factor from 2008–2024.
+            The vertical deviation from the centre line is instability.
+            Nuclear's stream barely ripples — holding between
+            <strong>86% and 93%</strong> for 17 consecutive years.
+          </p>
+          <p class="step-text">
+            Wind and solar oscillate visibly. That turbulence isn't
+            a temporary problem — it's the nature of weather-dependent energy.
+          </p>
+          <div class="step-cite">Source: EIA Bulk Data Export · TOTAL series</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Hours of Light</h3>
+          <p class="step-text">
+            Each ring represents one full year — <strong>8,760 hours</strong>.
+            Lit segments are hours of reliable power output.
+            Nuclear's outermost ring blazes with <strong>7,954</strong> lit hours.
+          </p>
+          <p class="step-text">
+            Solar's ring holds a vast dark arc — <strong>6,728 hours of silence</strong>.
+            Those are the hours the grid must find power somewhere else.
+          </p>
+          <div class="step-cite">Calculated: Capacity Factor × 8,760 hrs/yr · EIA 2024</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── SAFETY ARGUMENT ───────────────────────────────────────────── -->
+  <section class="safety-section" id="safety-section">
+    <div class="safety-inner">
+
+      <div class="safety-header">
+        <div class="safety-eyebrow">
+          <span class="blink-dot"></span>
+          <span>Grid Reliability · Argument 02</span>
+        </div>
+        <h2 class="safety-title">The Mortality<br/><em>You Don't</em><br/>Hear About</h2>
+        <p class="safety-sub">
+          Public fear of nuclear is calibrated by headlines, not data.
+          The silent, daily toll of fossil fuels doesn't make the news.
+          The numbers do not lie.
+        </p>
+      </div>
+
+      <div class="safety-body">
+        <div class="safety-chart-wrap">
+          <div class="safety-chart-head">
+            <div class="safety-chart-tag">
+              <span class="blink-dot"></span> MORTALITY DATA · OUR WORLD IN DATA 2021
+            </div>
+            <p class="safety-chart-note">Deaths per terawatt-hour of energy produced</p>
+          </div>
+          <div class="funnel-container" id="funnel-container">
+            <svg id="funnel-svg"></svg>
+            <div class="funnel-tooltip" id="funnel-tip"></div>
+          </div>
+        </div>
+
+        <div class="safety-narrative">
+          <div class="safety-stat-block" id="safety-stats">
+            <!-- populated by JS -->
+          </div>
+          <div class="safety-callout">
+            <div class="safety-callout-line"></div>
+            <p>
+              Nuclear's mortality rate of <strong class="nuc-hl">0.03 deaths / TWh</strong>
+              is lower than every fossil fuel by a factor of
+              <strong class="nuc-hl">800×</strong> or more.
+              It sits alongside Wind and Solar — the cleanest
+              generation profile in the world.
+            </p>
+          </div>
+          <div class="safety-cite">
+            Source: Our World in Data — Death rates from energy production per TWh · 2021
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── LAND USE ARGUMENT ─────────────────────────────────────────── -->
+  <section class="land-section" id="land-section">
+    <div class="land-inner">
+
+      <div class="land-header">
+        <div class="land-eyebrow">
+          <span class="blink-dot"></span>
+          <span>Grid Reliability · Argument 03</span>
+        </div>
+        <h2 class="land-title">The Invisible<br/><em>Footprint</em></h2>
+        <p class="land-sub">
+          Every source of electricity consumes land — through its plant,
+          its supply chain, its fuel mines. The differences are staggering.
+          Nuclear leaves the lightest mark of any known energy source on our planet Earth.
+        </p>
+      </div>
+
+      <div class="land-body">
+        <div class="land-chart-wrap">
+          <div class="land-chart-head">
+            <div class="land-chart-tag">
+              <span class="blink-dot"></span> LIFECYCLE LAND USE · UNECE 2021
+            </div>
+            <p class="land-chart-note">m² of land per MWh of electricity produced ·</p>
+          </div>
+          <div class="territory-container" id="territory-container">
+            <div class="territory-tip" id="territory-tip"></div>
+          </div>
+        </div>
+
+        <div class="land-narrative">
+  <div class="land-stat-block" id="land-comparisons">
+    </div>
+
+  <div class="land-callout">
+    <div class="land-callout-line"></div>
+    <p>
+      Decarbonizing the grid introduces a critical spatial paradox: while we must 
+      transition away from fossil fuels, the infrastructure required to harvest 
+      low-density energy often leads to massive industrial sprawl. 
+      <strong class="nuc-hl">Nuclear energy resolves this through extreme volumetric density.</strong> 
+      By concentrating generation into high-intensity reactor cores, it minimizes 
+      geographic reach in favor of vertical efficiency—preventing the fragmentation 
+      of natural landscapes and preserving existing ecosystems.
+    </p>
+    <br/>
+    <p>
+      This spatial advantage is best quantified through lifecycle land use. At just 
+      <strong class="nuc-hl">0.5 m² per MWh</strong>, nuclear accounts for its entire 
+      industrial footprint—from uranium extraction to final waste sequestration. 
+      This is <strong class="nuc-hl">50× more efficient than coal</strong> and 
+      <strong class="nuc-hl">24× more compact than ground-mounted solar</strong>. 
+      When scaled to a national level, a nuclear-heavy grid requires the least 
+      amount of territory to sustain a modern economy, offering a cleaner path 
+      without the trade-off of environmental over-extension.
+    </p>
+  </div>
+
+  <div class="land-cite">
+    Source: UNECE — Lifecycle Assessment of Electricity Generation Options, 2021 · 
+    Our World in Data
+  </div>
+</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── OUTRO ──────────────────────────────────────────────────────── -->
+  <footer class="outro">
+    <div class="outro-inner">
+      <h2 class="outro-title"><em>CONCLUSION</em></h2>
+      <p class="outro-body">
+        Nuclear runs <strong>90% of the year</strong> without blinking —
+        no fuel shortage, no cloud cover, no calm day can stop it.
+        It kills fewer people per unit of energy than
+        <em>any other source</em> on the planet, including wind and solar.
+        And it does all of this while occupying less land than a coal mine,
+        a solar farm, or a wind corridor needs to match its output.
+        <br/><br/>
+        Wind and solar belong in the future. So does nuclear.
+        A grid that is clean, safe, and always on isn't a choice between them —
+        it's all three, working together. Leave nuclear out
+        and you leave a gap that nothing else can fill as completely.
+      </p>
+      <div class="outro-pillars">
+        <div class="outro-pillar">
+          <span class="outro-pillar-val" style="color:var(--nuclear)">90.8%</span>
+          <span class="outro-pillar-label">Capacity Factor</span>
+        </div>
+        <div class="outro-pillar-divider"></div>
+        <div class="outro-pillar">
+          <span class="outro-pillar-val" style="color:#2ECC71">0.03</span>
+          <span class="outro-pillar-label">Deaths / TWh</span>
+        </div>
+        <div class="outro-pillar-divider"></div>
+        <div class="outro-pillar">
+          <span class="outro-pillar-val" style="color:var(--nuclear)">0.5 m²</span>
+          <span class="outro-pillar-label">Land / MWh</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="viz.js"></script>
+  <script src="safety-funnel.js"></script>
+  <script src="land-use.js"></script>
+</body>
+</html>

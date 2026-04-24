@@ -1,33 +1,43 @@
-import React from 'react';
-import EnergySimulator from './Components/EnergySimulator';
-import SafetyStory from './Components/SafetyStory';
-import './ProNuclear.css';
+import React, { useEffect } from 'react';
 
 export default function ProNuclearPage({ goHome }) {
+    
+    useEffect(() => {
+        // 1. Push a "fake" state into the browser history so the back button has something to 'pop'
+        window.history.pushState({ page: 'nuclear' }, '');
+
+        // 2. Define the listener for the back button
+        const handleBackButton = (event) => {
+            // When the user hits 'Back', trigger the React function to show the landing page
+            goHome();
+        };
+
+        // 3. Attach the listener
+        window.addEventListener('popstate', handleBackButton);
+
+        // 4. Cleanup: If the user navigates away via other means, remove the listener
+        return () => {
+            window.removeEventListener('popstate', handleBackButton);
+        };
+    }, [goHome]);
+
     return (
-        <div className="pronuclear-theme">
-            
-            {/* TOP NAVIGATION */}
-            <header className="story-nav top">
-                <button className="nav-back-btn" onClick={goHome}>← Back to Home</button>
-            </header>
-
-            {/* SCROLLYTELLING CONTENT */}
-            <main className="scrolly-container page-margin-wrapper">
-                
-                {/* VIZ 1: Energy Baseline */}
-                <EnergySimulator />
-                {/* VIZ 2: The Safety Funnel */}
-                <SafetyStory />
-                {/** More viz components can be added here */}
-
+        <div className="pronuclear-theme" style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+            {/* No more Header or Footer. 
+               The iframe now occupies the entire viewport.
+            */}
+            <main style={{ width: '100%', height: '100%', position: 'relative' }}>
+                <iframe 
+                    src="../../public/ProNuclearPage.html" 
+                    title="Nuclear Reality"
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        border: 'none',
+                        display: 'block'
+                    }}
+                />
             </main>
-
-            {/* BOTTOM NAVIGATION */}
-            <footer className="story-nav bottom">
-                <button className="nav-back-btn" onClick={goHome}>↑ Back to Home</button>
-            </footer>
-
         </div>
     );
 }
